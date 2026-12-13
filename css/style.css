@@ -348,6 +348,7 @@ kbd {
 .board {
   position: relative;
   z-index: 1;
+  transform: rotate(-0.4deg);
   display: grid;
   gap: 1px;
   padding: 1px;
@@ -367,8 +368,8 @@ kbd {
   stroke-linejoin: round;
   pointer-events: none;
 }
-.scribble-arrow { width: 92px; top: 6px; left: 10px; }
-.scribble-spark { width: 44px; right: 14px; bottom: 10px; stroke: var(--cream); stroke-width: 4.5; }
+.scribble-arrow { width: 70px; top: 4px; left: 4px; transform: rotate(-8deg); }
+.scribble-spark { width: 40px; right: 6px; bottom: 6px; stroke: var(--cream); stroke-width: 4.5; }
 
 .cell {
   position: relative;

@@ -44,8 +44,11 @@ function boardDimensions() {
   const size = cellSize();
   const rect = boardWrap.getBoundingClientRect();
   const odd = (n) => (n % 2 === 0 ? n - 1 : n);
-  const cols = Math.max(11, odd(Math.floor((rect.width - 2) / (size + 1))));
-  const rows = Math.max(11, odd(Math.floor((rect.height - 2) / (size + 1))));
+  // Leave a margin of panel colour around the board for the frame and doodles.
+  const padX = window.innerWidth < 560 ? 24 : 64;
+  const padY = window.innerWidth < 560 ? 24 : 44;
+  const cols = Math.max(11, odd(Math.floor((rect.width - 10 - padX) / (size + 1))));
+  const rows = Math.max(11, odd(Math.floor((rect.height - 10 - padY) / (size + 1))));
   return { rows, cols, size };
 }
 
