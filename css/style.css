@@ -175,8 +175,8 @@ button, select, input { font: inherit; color: inherit; }
   background: linear-gradient(transparent 62%, rgba(226, 55, 44, 0.35) 62% 82%, transparent 82%);
 }
 .note-lined {
-  left: 18px; top: 168px; width: 150px;
-  padding: 8px 12px 10px 22px;
+  left: 18px; top: 170px; width: 136px;
+  padding: 8px 10px 10px 22px;
   background:
     repeating-linear-gradient(transparent 0 15px, #c9dcee 15px 16px),
     #fffdf6;
@@ -189,13 +189,13 @@ button, select, input { font: inherit; color: inherit; }
   content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 1.5px; background: #f2a1a1;
 }
 .note-lined svg {
-  position: absolute; right: -40px; top: -6px; width: 50px;
+  position: absolute; right: -34px; top: -26px; width: 44px;
   fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
-  transform: rotate(-20deg);
+  transform: rotate(-70deg);
 }
 
 .chip {
-  right: 6px; top: 178px;
+  right: 0; top: 186px;
   display: flex; align-items: center; gap: 8px;
   padding: 6px 12px 6px 6px;
   background: #fff;
