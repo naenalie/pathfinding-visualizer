@@ -4,7 +4,7 @@
 
 An interactive playground for graph search. Draw walls and heavy terrain, drop in a maze, then watch six classic algorithms explore the grid cell by cell and trace the route they found.
 
-![A* finding the cheapest route through a weighted maze](docs/screenshot.png)
+![A* finding the shortest route around random walls](docs/screenshot.png)
 
 Built with plain HTML, CSS and JavaScript (ES modules). No framework, no build step, no dependencies.
 
