@@ -1,5 +1,5 @@
-import { ALGORITHMS, WEIGHT_COST, createGrid } from './algorithms.js';
-import { MAZES } from './mazes.js';
+import { ALGORITHMS, WEIGHT_COST, createGrid } from './algorithms.js?v=17';
+import { MAZES } from './mazes.js?v=17';
 
 /* ------------------------------------------------------------------ */
 /* State                                                              */
