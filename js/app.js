@@ -44,9 +44,9 @@ function boardDimensions() {
   const size = cellSize();
   const rect = boardWrap.getBoundingClientRect();
   const odd = (n) => (n % 2 === 0 ? n - 1 : n);
-  // Leave a margin of panel colour around the board for the frame and doodles.
-  const padX = window.innerWidth < 560 ? 24 : 64;
-  const padY = window.innerWidth < 560 ? 24 : 44;
+  // Leave room for the paper frame and the blobs peeking out behind it.
+  const padX = window.innerWidth < 560 ? 44 : 104;
+  const padY = window.innerWidth < 560 ? 44 : 76;
   const cols = Math.max(11, odd(Math.floor((rect.width - 10 - padX) / (size + 1))));
   const rows = Math.max(11, odd(Math.floor((rect.height - 10 - padY) / (size + 1))));
   return { rows, cols, size };
@@ -542,7 +542,7 @@ function compareAll() {
     }),
   );
   $('compareNote').textContent = found.length
-    ? 'Same board, same start and goal. Red marks the fewest cells explored, green tags the cheapest path.'
+    ? 'Same board, same start and goal. Orange marks the fewest cells explored, the dark tag marks the cheapest path.'
     : 'The goal cannot be reached on this board.';
   $('compareDialog').showModal();
 }
