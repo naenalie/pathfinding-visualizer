@@ -58,17 +58,12 @@ function buildBoard(keep = false) {
   let start;
   let end;
   if (keep && old) {
-    // Carry over whatever still fits on the resized board.
-    for (let r = 0; r < Math.min(rows, old.rows); r++) {
-      for (let c = 0; c < Math.min(cols, old.cols); c++) {
-        grid.walls[r * cols + c] = old.walls[r * old.cols + c];
-        grid.weights[r * cols + c] = old.weights[r * old.cols + c];
-      }
-    }
+    // A maze drawn for another size would be cut off, so start clean but keep
+    // the start and goal in the same relative spots.
     const move = (i) => {
-      const r = Math.min(rows - 2, Math.max(1, (i / old.cols) | 0));
-      const c = Math.min(cols - 2, Math.max(1, i % old.cols));
-      return r * cols + c;
+      const r = Math.round((((i / old.cols) | 0) / (old.rows - 1)) * (rows - 1)) | 1;
+      const c = Math.round(((i % old.cols) / (old.cols - 1)) * (cols - 1)) | 1;
+      return Math.min(r, rows - 2) * cols + Math.min(c, cols - 2);
     };
     start = move(state.start);
     end = move(state.end);
