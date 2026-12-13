@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pathfinding Visualizer · A*, Dijkstra, BFS, DFS</title>
   <meta name="description" content="Draw walls and heavy cells, then watch A*, Dijkstra, Greedy Best-First, BFS, Bidirectional BFS and DFS search a grid step by step.">
-  <meta name="theme-color" content="#0a0f1e">
+  <meta name="theme-color" content="#f2efe7">
   <meta property="og:title" content="Pathfinding Visualizer">
   <meta property="og:description" content="Watch six search algorithms find their way through mazes you draw.">
   <meta property="og:image" content="https://naenalie.github.io/pathfinding-visualizer/docs/screenshot.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0f1e'/%3E%3Cpath d='M7 25V16h9V7h9' fill='none' stroke='%23fbbf24' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='25' r='3.2' fill='%2334d399'/%3E%3Ccircle cx='25' cy='7' r='3.2' fill='%23fb7185'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2efe7'/%3E%3Cpath d='M6 26V16h10V6h10' fill='none' stroke='%23151515' stroke-width='3'/%3E%3Ccircle cx='6' cy='26' r='3.8' fill='%23151515'/%3E%3Crect x='22' y='2' width='8' height='8' fill='%23ff4d00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <div class="app">
     <aside class="sidebar" aria-label="Controls">
       <header class="brand">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#141c33"/><path d="M7 25V16h9V7h9" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="25" r="3" fill="#34d399"/><circle cx="25" cy="7" r="3" fill="#fb7185"/></svg>
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16h10V6h10" fill="none" stroke="#151515" stroke-width="2.5" stroke-linejoin="miter"/><circle cx="6" cy="26" r="3.5" fill="#151515"/><rect x="22.5" y="2.5" width="7" height="7" fill="#ff4d00"/></svg>
         <div>
           <h1>Pathfinding Visualizer</h1>
-          <p>Draw a maze. Watch the search.</p>
+          <p>Draw a maze, then watch six search algorithms work through it.</p>
         </div>
       </header>
 
@@ -42,7 +45,7 @@
           <button type="button" role="radio" aria-checked="false" data-tool="weight"><span class="swatch swatch-weight"></span>Weight</button>
           <button type="button" role="radio" aria-checked="false" data-tool="erase"><span class="swatch swatch-erase"></span>Erase</button>
         </div>
-        <p class="hint">Click and drag on the grid. Drag the green and red markers to move the start and goal. Heavy cells cost <strong>5</strong> to cross.</p>
+        <p class="hint">Click and drag on the grid. Drag <b class="mark-a">A</b> and <b class="mark-b">B</b> to move the start and goal. Heavy cells cost <strong>5</strong> to cross.</p>
         <div class="row">
           <label class="field">
             <span class="sr-only">Maze pattern</span>
@@ -91,7 +94,7 @@
     <main class="stage">
       <div class="toolbar">
         <div class="mobile-brand">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#141c33"/><path d="M7 25V16h9V7h9" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="25" r="3" fill="#34d399"/><circle cx="25" cy="7" r="3" fill="#fb7185"/></svg>
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16h10V6h10" fill="none" stroke="#151515" stroke-width="2.5" stroke-linejoin="miter"/><circle cx="6" cy="26" r="3.5" fill="#151515"/><rect x="22.5" y="2.5" width="7" height="7" fill="#ff4d00"/></svg>
           <strong>Pathfinding Visualizer</strong>
         </div>
         <label class="field grow">
@@ -117,8 +120,8 @@
       </div>
 
       <ul class="legend" aria-label="Legend">
-        <li><span class="key key-start"></span>Start</li>
-        <li><span class="key key-end"></span>Goal</li>
+        <li><span class="key key-start">A</span>Start</li>
+        <li><span class="key key-end">B</span>Goal</li>
         <li><span class="key key-wall"></span>Wall</li>
         <li><span class="key key-weight"></span>Weight (cost 5)</li>
         <li><span class="key key-visited"></span>Visited</li>
@@ -143,6 +146,6 @@
     </form>
   </dialog>
 
-  <script type="module" src="js/app.js?v=4"></script>
+  <script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>
