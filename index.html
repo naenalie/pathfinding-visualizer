@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pathfinding Visualizer · A*, Dijkstra, BFS, DFS</title>
   <meta name="description" content="Draw walls and heavy cells, then watch A*, Dijkstra, Greedy Best-First, BFS, Bidirectional BFS and DFS search a grid step by step.">
-  <meta name="theme-color" content="#f2efe7">
+  <meta name="theme-color" content="#e5a300">
   <meta property="og:title" content="Pathfinding Visualizer">
   <meta property="og:description" content="Watch six search algorithms find their way through mazes you draw.">
   <meta property="og:image" content="https://naenalie.github.io/pathfinding-visualizer/docs/screenshot.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2efe7'/%3E%3Cpath d='M6 26V16h10V6h10' fill='none' stroke='%23151515' stroke-width='3'/%3E%3Ccircle cx='6' cy='26' r='3.8' fill='%23151515'/%3E%3Crect x='22' y='2' width='8' height='8' fill='%23ff4d00'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23e5a300' stroke='%231d1a16' stroke-width='2'/%3E%3Cpath d='M8 23V16h8V9h7' fill='none' stroke='%23b81817' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='23' r='3.6' fill='%23607829' stroke='%231d1a16' stroke-width='1.5'/%3E%3Crect x='20' y='5' width='7' height='7' rx='2' fill='%23ee7302' stroke='%231d1a16' stroke-width='1.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Rubik:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <div class="app">
     <aside class="sidebar" aria-label="Controls">
       <header class="brand">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16h10V6h10" fill="none" stroke="#151515" stroke-width="2.5" stroke-linejoin="miter"/><circle cx="6" cy="26" r="3.5" fill="#151515"/><rect x="22.5" y="2.5" width="7" height="7" fill="#ff4d00"/></svg>
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="40" height="40" rx="11" fill="#1d1a16"/><rect x="1.5" y="1.5" width="40" height="40" rx="11" fill="#e5a300" stroke="#1d1a16" stroke-width="2.5"/><path d="M11 32V22h11V12h9" fill="none" stroke="#b81817" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="32" r="4.5" fill="#607829" stroke="#1d1a16" stroke-width="2"/><rect x="28" y="7" width="9" height="9" rx="2.5" fill="#ee7302" stroke="#1d1a16" stroke-width="2"/></svg>
         <div>
           <h1>Pathfinding Visualizer</h1>
           <p>Draw a maze, then watch six search algorithms work through it.</p>
@@ -94,7 +94,7 @@
     <main class="stage">
       <div class="toolbar">
         <div class="mobile-brand">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V16h10V6h10" fill="none" stroke="#151515" stroke-width="2.5" stroke-linejoin="miter"/><circle cx="6" cy="26" r="3.5" fill="#151515"/><rect x="22.5" y="2.5" width="7" height="7" fill="#ff4d00"/></svg>
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="40" height="40" rx="11" fill="#1d1a16"/><rect x="1.5" y="1.5" width="40" height="40" rx="11" fill="#e5a300" stroke="#1d1a16" stroke-width="2.5"/><path d="M11 32V22h11V12h9" fill="none" stroke="#b81817" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="32" r="4.5" fill="#607829" stroke="#1d1a16" stroke-width="2"/><rect x="28" y="7" width="9" height="9" rx="2.5" fill="#ee7302" stroke="#1d1a16" stroke-width="2"/></svg>
           <strong>Pathfinding Visualizer</strong>
         </div>
         <label class="field grow">
@@ -146,6 +146,6 @@
     </form>
   </dialog>
 
-  <script type="module" src="js/app.js?v=6"></script>
+  <script type="module" src="js/app.js?v=8"></script>
 </body>
 </html>

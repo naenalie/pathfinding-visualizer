@@ -539,7 +539,7 @@ function compareAll() {
     }),
   );
   $('compareNote').textContent = found.length
-    ? 'Same board, same start and goal. Orange marks the fewest cells explored and the cheapest path.'
+    ? 'Same board, same start and goal. Red marks the fewest cells explored, green tags the cheapest path.'
     : 'The goal cannot be reached on this board.';
   $('compareDialog').showModal();
 }
