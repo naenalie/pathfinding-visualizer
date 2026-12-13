@@ -443,6 +443,7 @@ dialog {
 dialog::backdrop { background: rgba(41, 51, 121, 0.55); }
 dialog form { padding: 18px 22px 22px; }
 dialog header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; }
+dialog .hint { color: #5a5142; font-size: 13px; margin: 4px 0 14px; }
 dialog h2 { margin: 0; font: 900 30px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--blue); }
 .icon-btn {
   width: 36px; height: 36px;
