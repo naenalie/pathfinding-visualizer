@@ -361,6 +361,7 @@ kbd {
 
 .scribble {
   position: absolute;
+  z-index: 2;
   fill: none;
   stroke: var(--yellow);
   stroke-width: 5;
@@ -368,7 +369,7 @@ kbd {
   stroke-linejoin: round;
   pointer-events: none;
 }
-.scribble-arrow { width: 70px; top: 4px; left: 4px; transform: rotate(-8deg); }
+.scribble-arrow { width: 64px; top: 2px; left: 2px; transform: rotate(-8deg); }
 .scribble-spark { width: 40px; right: 6px; bottom: 6px; stroke: var(--cream); stroke-width: 4.5; }
 
 .cell {
