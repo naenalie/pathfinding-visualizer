@@ -272,26 +272,26 @@ export function bidirectional(grid, start, end, { diagonal = false } = {}) {
 
 export const ALGORITHMS = {
   astar: {
-    name: 'A* Search',
+    name: 'Pencarian A*',
     run: astar,
     weighted: true,
     shortest: 'Always',
     heuristic: true,
     complexity: 'O(E log V)',
-    structure: 'Priority queue on f = g + h',
+    structure: 'Antrean prioritas menurut f = g + h',
     description:
-      'Scores every cell with f = g + h: the cost paid so far (g) plus a heuristic guess of the distance left (h). It always expands the lowest score, so it heads for the goal while still guaranteeing the cheapest path when the heuristic never overestimates.',
+      'Memberi skor tiap sel dengan f = g + h: biaya yang sudah dibayar (g) ditambah tebakan heuristik sisa jarak (h). Sel dengan skor terkecil selalu dibuka duluan, jadi pencarian langsung mengarah ke tujuan dan tetap menjamin jalur termurah selama heuristiknya tidak melebih-lebihkan.',
   },
   dijkstra: {
-    name: "Dijkstra's Algorithm",
+    name: 'Algoritma Dijkstra',
     run: dijkstra,
     weighted: true,
     shortest: 'Always',
     heuristic: false,
     complexity: 'O(E log V)',
-    structure: 'Priority queue on distance',
+    structure: 'Antrean prioritas menurut jarak',
     description:
-      'Expands cells in order of their distance from the start, like a ripple that slows down over heavy cells. It guarantees the cheapest path but explores in every direction because it knows nothing about where the goal is.',
+      'Membuka sel sesuai jaraknya dari titik awal, seperti riak air yang melambat di sel berat. Jalur termurah pasti ketemu, tapi pencariannya menyebar ke segala arah karena tidak tahu tujuan ada di mana.',
   },
   greedy: {
     name: 'Greedy Best-First',
@@ -300,41 +300,41 @@ export const ALGORITHMS = {
     shortest: 'No',
     heuristic: true,
     complexity: 'O(E log V)',
-    structure: 'Priority queue on h',
+    structure: 'Antrean prioritas menurut h',
     description:
-      'Always expands the cell that looks closest to the goal by heuristic alone and ignores the cost already paid. Often very fast, but it walks into dead ends and through heavy cells, so the path can be far from the best one.',
+      'Selalu membuka sel yang kelihatannya paling dekat ke tujuan menurut heuristik saja, tanpa peduli biaya yang sudah dibayar. Sering sangat cepat, tapi bisa masuk jalan buntu dan menerobos sel berat, jadi jalurnya bisa jauh dari yang terbaik.',
   },
   bfs: {
-    name: 'Breadth-First Search',
+    name: 'Breadth-First Search (BFS)',
     run: bfs,
     weighted: false,
     shortest: 'Fewest moves',
     heuristic: false,
     complexity: 'O(V + E)',
-    structure: 'FIFO queue',
+    structure: 'Antrean FIFO',
     description:
-      'Explores the grid layer by layer with a queue. It finds the path with the fewest moves, but treats heavy cells like any other cell.',
+      'Menjelajah grid lapis demi lapis memakai antrean. Hasilnya jalur dengan langkah paling sedikit, tapi sel berat dianggap sama seperti sel biasa.',
   },
   bidirectional: {
-    name: 'Bidirectional BFS',
+    name: 'BFS Dua Arah',
     run: bidirectional,
     weighted: false,
     shortest: 'Fewest moves',
     heuristic: false,
     complexity: 'O(V + E)',
-    structure: 'Two FIFO queues',
+    structure: 'Dua antrean FIFO',
     description:
-      'Runs two breadth-first searches at once, one from the start and one from the goal, and stops where they meet. Two small circles cover far less ground than one big one.',
+      'Menjalankan dua pencarian BFS sekaligus, satu dari titik awal dan satu dari tujuan, lalu berhenti saat keduanya bertemu. Dua lingkaran kecil menutup area jauh lebih sedikit daripada satu lingkaran besar.',
   },
   dfs: {
-    name: 'Depth-First Search',
+    name: 'Depth-First Search (DFS)',
     run: dfs,
     weighted: false,
     shortest: 'No',
     heuristic: false,
     complexity: 'O(V + E)',
-    structure: 'LIFO stack',
+    structure: 'Tumpukan LIFO',
     description:
-      'Dives as deep as it can along one direction before backtracking. It will find the goal if a path exists, but the path is usually long and winding. Shown here to compare against the others.',
+      'Menyelam sejauh mungkin ke satu arah sebelum mundur. Tujuan pasti ketemu kalau jalannya ada, tapi jalurnya biasanya panjang dan berkelok. Ditampilkan di sini sebagai pembanding.',
   },
 };

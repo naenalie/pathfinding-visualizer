@@ -101,8 +101,8 @@ export function scatterWeights(rows, cols, rng = Math.random, density = 0.3) {
 }
 
 export const MAZES = {
-  division: { name: 'Recursive division', make: recursiveDivision, aligned: true },
-  backtracker: { name: 'Backtracker maze', make: backtracker, aligned: true },
-  scatter: { name: 'Random walls', make: scatterWalls, aligned: false },
-  weights: { name: 'Random weights', make: scatterWeights, aligned: false },
+  division: { name: 'Labirin pembagian', make: recursiveDivision, aligned: true },
+  backtracker: { name: 'Labirin lorong', make: backtracker, aligned: true },
+  scatter: { name: 'Dinding acak', make: scatterWalls, aligned: false },
+  weights: { name: 'Beban acak', make: scatterWeights, aligned: false },
 };

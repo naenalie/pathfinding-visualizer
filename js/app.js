@@ -200,7 +200,7 @@ async function visualize() {
   if (!speed) {
     state.live = true;
     paintInstant(result);
-    if (!result.found) toast('No path to the goal');
+    if (!result.found) toast('Tidak ada jalur ke tujuan');
     return;
   }
 
@@ -222,7 +222,7 @@ async function visualize() {
   if (!token.cancelled) {
     showStats(result);
     state.live = true;
-    if (!result.found) toast('No path to the goal');
+    if (!result.found) toast('Tidak ada jalur ke tujuan');
   }
   endBusy();
 }
@@ -240,7 +240,7 @@ function beginBusy(stoppable) {
   document.body.classList.add('busy');
   runBtn.classList.toggle('stop', stoppable);
   runBtn.disabled = !stoppable;
-  runBtn.querySelector('span').textContent = stoppable ? 'Stop' : 'Visualize';
+  runBtn.querySelector('span').textContent = stoppable ? 'Berhenti' : 'Jalankan';
   for (const id of ['mazeBtn', 'clearWallsBtn', 'resetBtn', 'compareBtn', 'mazeSelect', 'diagonalToggle']) $(id).disabled = true;
   return state.anim;
 }
@@ -251,7 +251,7 @@ function endBusy() {
   document.body.classList.remove('busy');
   runBtn.classList.remove('stop');
   runBtn.disabled = false;
-  runBtn.querySelector('span').textContent = 'Visualize';
+  runBtn.querySelector('span').textContent = 'Jalankan';
   for (const id of ['mazeBtn', 'clearWallsBtn', 'resetBtn', 'compareBtn', 'mazeSelect', 'diagonalToggle']) $(id).disabled = false;
 }
 
@@ -425,14 +425,14 @@ board.addEventListener('contextmenu', (e) => e.preventDefault());
 function renderAlgoInfo() {
   const a = ALGORITHMS[state.algo];
   const badges = [
-    a.weighted ? ['good', 'Uses weights'] : ['warn', 'Ignores weights'],
+    a.weighted ? ['good', 'Pakai beban'] : ['warn', 'Abaikan beban'],
     a.shortest === 'Always'
-      ? ['good', 'Shortest path guaranteed']
+      ? ['good', 'Pasti jalur terpendek']
       : a.shortest === 'No'
-        ? ['bad', 'No shortest-path guarantee']
-        : ['warn', 'Fewest moves'],
+        ? ['bad', 'Tidak pasti terpendek']
+        : ['warn', 'Langkah paling sedikit'],
   ];
-  if (a.heuristic) badges.push(['', 'Heuristic']);
+  if (a.heuristic) badges.push(['', 'Heuristik']);
   $('algoBadges').replaceChildren(
     ...badges.map(([tone, text]) => {
       const b = document.createElement('span');
@@ -471,7 +471,7 @@ setupSegmented('speedGroup', 'speed', (s) => (state.speed = s));
 
 $('diagonalToggle').addEventListener('change', (e) => {
   state.diagonal = e.target.checked;
-  $('heuristicNote').textContent = state.diagonal ? 'Octile heuristic' : 'Manhattan heuristic';
+  $('heuristicNote').textContent = state.diagonal ? 'Heuristik oktil' : 'Heuristik Manhattan';
   rerunLive();
 });
 
@@ -521,7 +521,7 @@ function compareAll() {
       const cells = [
         r.name,
         r.visited.length.toLocaleString(),
-        r.found ? (r.path.length - 1).toLocaleString() : 'no path',
+        r.found ? (r.path.length - 1).toLocaleString() : 'tidak ada jalur',
         r.found ? formatCost(r.cost) : '—',
         `${r.ms.toFixed(2)} ms`,
       ];
@@ -533,7 +533,7 @@ function compareAll() {
         if (col === 3 && cheapest) {
           const tag = document.createElement('span');
           tag.className = 'tag';
-          tag.textContent = 'cheapest';
+          tag.textContent = 'termurah';
           td.append(tag);
         }
         tr.append(td);
@@ -542,8 +542,8 @@ function compareAll() {
     }),
   );
   $('compareNote').textContent = found.length
-    ? 'Same board, same start and goal. Orange marks the fewest cells explored, the dark tag marks the cheapest path.'
-    : 'The goal cannot be reached on this board.';
+    ? 'Papan, titik awal dan tujuannya sama. Angka oranye menandai sel yang paling sedikit dijelajahi, label hitam menandai jalur termurah.'
+    : 'Tujuan tidak bisa dicapai di papan ini.';
   $('compareDialog').showModal();
 }
 
