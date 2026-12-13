@@ -15,7 +15,7 @@
 
   --cell: 26px;
   --cell-bg: var(--cream);
-  --grid-line: rgba(29, 26, 22, 0.16);
+  --grid-line: #e2d3ad;
   --wall: var(--blue);
   --visited: var(--lettuce);
   --visited-fresh: var(--yellow);
