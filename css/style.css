@@ -651,10 +651,12 @@ dialog form { padding: 24px 26px 26px; }
 dialog header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 dialog h2 {
   margin: 0;
-  font: 900 36px/1.05 var(--serif);
+  font: 900 34px/1.1 var(--serif);
   font-variation-settings: "opsz" 144, "SOFT" 30;
+  letter-spacing: 0.01em;
+  word-spacing: 0.18em;
   color: var(--ink);
-  -webkit-text-stroke: 8px #fff;
+  -webkit-text-stroke: 6px #fff;
   paint-order: stroke fill;
 }
 dialog .hint { margin: 12px 0 18px; }
