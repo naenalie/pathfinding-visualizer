@@ -12,21 +12,27 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23e5a300' stroke='%231d1a16' stroke-width='2'/%3E%3Cpath d='M8 23V16h8V9h7' fill='none' stroke='%23b81817' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='23' r='3.6' fill='%23607829' stroke='%231d1a16' stroke-width='1.5'/%3E%3Crect x='20' y='5' width='7' height='7' rx='2' fill='%23ee7302' stroke='%231d1a16' stroke-width='1.5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Rubik:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@300;400;900&family=Rubik:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
   <div class="app">
     <aside class="sidebar" aria-label="Controls">
       <header class="brand">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="40" height="40" rx="11" fill="#1d1a16"/><rect x="1.5" y="1.5" width="40" height="40" rx="11" fill="#e5a300" stroke="#1d1a16" stroke-width="2.5"/><path d="M11 32V22h11V12h9" fill="none" stroke="#b81817" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="32" r="4.5" fill="#607829" stroke="#1d1a16" stroke-width="2"/><rect x="28" y="7" width="9" height="9" rx="2.5" fill="#ee7302" stroke="#1d1a16" stroke-width="2"/></svg>
-        <div>
-          <h1>Pathfinding Visualizer</h1>
-          <p>Draw a maze, then watch six search algorithms work through it.</p>
-        </div>
+        <h1 aria-label="Pathfinding Visualizer">
+          <svg class="title-art" viewBox="0 0 340 150" aria-hidden="true">
+            <path id="arcTitle" d="M14 104 Q170 6 326 104" fill="none"/>
+            <text class="t-big"><textPath href="#arcTitle" startOffset="50%" text-anchor="middle">PATHFINDING</textPath></text>
+            <text class="t-small" x="170" y="140" text-anchor="middle" transform="rotate(-3 170 134)">visualizer</text>
+            <path class="doodle" d="M18 30l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>
+            <path class="doodle" d="M300 22c4 6 10 9 17 9M304 12c6 3 10 3 15 1M296 34c5 6 7 11 6 17"/>
+            <path class="doodle thin" d="M120 146c10-6 18 6 28 0s18 6 28 0 18 6 28 0"/>
+          </svg>
+        </h1>
+        <p>Draw a maze, then watch six search algorithms work through it.</p>
       </header>
 
-      <section class="panel">
+      <section class="panel p-algo">
         <h2>Algorithm</h2>
         <div class="algo-info" id="algoInfo" aria-live="polite">
           <div class="badges" id="algoBadges"></div>
@@ -38,7 +44,7 @@
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel p-draw">
         <h2>Draw</h2>
         <div class="segmented" role="radiogroup" aria-label="Drawing tool" id="toolGroup">
           <button type="button" role="radio" aria-checked="true" data-tool="wall"><span class="swatch swatch-wall"></span>Wall</button>
@@ -60,7 +66,7 @@
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel p-opts">
         <h2>Options</h2>
         <div class="option">
           <span>Speed</span>
@@ -93,9 +99,8 @@
 
     <main class="stage">
       <div class="toolbar">
-        <div class="mobile-brand">
-          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="40" height="40" rx="11" fill="#1d1a16"/><rect x="1.5" y="1.5" width="40" height="40" rx="11" fill="#e5a300" stroke="#1d1a16" stroke-width="2.5"/><path d="M11 32V22h11V12h9" fill="none" stroke="#b81817" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="32" r="4.5" fill="#607829" stroke="#1d1a16" stroke-width="2"/><rect x="28" y="7" width="9" height="9" rx="2.5" fill="#ee7302" stroke="#1d1a16" stroke-width="2"/></svg>
-          <strong>Pathfinding Visualizer</strong>
+        <div class="mobile-brand" aria-hidden="true">
+          <svg class="title-art" viewBox="0 0 340 150"><path id="arcTitleM" d="M14 104 Q170 6 326 104" fill="none"/><text class="t-big"><textPath href="#arcTitleM" startOffset="50%" text-anchor="middle">PATHFINDING</textPath></text><text class="t-small" x="170" y="140" text-anchor="middle" transform="rotate(-3 170 134)">visualizer</text></svg>
         </div>
         <label class="field grow">
           <span class="sr-only">Algorithm</span>
@@ -115,6 +120,8 @@
       </div>
 
       <div class="board-wrap" id="boardWrap">
+        <svg class="scribble scribble-arrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 12c30-8 64 2 78 26 8 14 6 30-4 38M70 66l12 11 3-17"/></svg>
+        <svg class="scribble scribble-spark" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6v14M30 40v14M6 30h14M40 30h14M13 13l9 9M38 38l9 9M47 13l-9 9M22 38l-9 9"/></svg>
         <div class="board" id="board" role="grid" aria-label="Search grid"></div>
         <div class="toast" id="toast" role="status"></div>
       </div>
@@ -134,7 +141,7 @@
     <form method="dialog">
       <header>
         <h2 id="compareTitle">All algorithms on this board</h2>
-        <button class="icon-btn" value="close" aria-label="Close">&times;</button>
+        <button class="icon-btn" value="close" aria-label="Close">close &times;</button>
       </header>
       <p class="hint" id="compareNote"></p>
       <div class="table-wrap">
@@ -146,6 +153,6 @@
     </form>
   </dialog>
 
-  <script type="module" src="js/app.js?v=10"></script>
+  <script type="module" src="js/app.js?v=11"></script>
 </body>
 </html>
