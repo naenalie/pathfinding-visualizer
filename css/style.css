@@ -10,7 +10,7 @@
   --cell-bg: #faf8f2;
   --grid-line: #dcd5c4;
   --wall: #1c1c1a;
-  --visited: #cbd8e4;
+  --visited: #bccede;
   --visited-fresh: #6f97bf;
   --path: var(--signal);
   --hatch: repeating-linear-gradient(-45deg, rgba(21, 21, 21, 0.62) 0 1.5px, transparent 1.5px 5px);
@@ -144,6 +144,7 @@ select {
   cursor: pointer;
 }
 select:hover { background-color: #fff; }
+.row select { font-size: 12px; }
 select:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* ---------- buttons ---------- */
