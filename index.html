@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pathfinding Visualizer · A*, Dijkstra, BFS, DFS</title>
+  <meta name="description" content="Draw walls and heavy cells, then watch A*, Dijkstra, Greedy Best-First, BFS, Bidirectional BFS and DFS search a grid step by step.">
+  <meta name="theme-color" content="#0a0f1e">
+  <meta property="og:title" content="Pathfinding Visualizer">
+  <meta property="og:description" content="Watch six search algorithms find their way through mazes you draw.">
+  <meta property="og:image" content="docs/screenshot.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0f1e'/%3E%3Cpath d='M7 25V16h9V7h9' fill='none' stroke='%23fbbf24' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='25' r='3.2' fill='%2334d399'/%3E%3Ccircle cx='25' cy='7' r='3.2' fill='%23fb7185'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Controls">
+      <header class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#141c33"/><path d="M7 25V16h9V7h9" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="25" r="3" fill="#34d399"/><circle cx="25" cy="7" r="3" fill="#fb7185"/></svg>
+        <div>
+          <h1>Pathfinding Visualizer</h1>
+          <p>Draw a maze. Watch the search.</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Algorithm</h2>
+        <div class="algo-info" id="algoInfo" aria-live="polite">
+          <div class="badges" id="algoBadges"></div>
+          <p id="algoDesc"></p>
+          <dl class="algo-meta">
+            <div><dt>Data structure</dt><dd id="algoStructure"></dd></div>
+            <div><dt>Time</dt><dd id="algoComplexity"></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Draw</h2>
+        <div class="segmented" role="radiogroup" aria-label="Drawing tool" id="toolGroup">
+          <button type="button" role="radio" aria-checked="true" data-tool="wall"><span class="swatch swatch-wall"></span>Wall</button>
+          <button type="button" role="radio" aria-checked="false" data-tool="weight"><span class="swatch swatch-weight"></span>Weight</button>
+          <button type="button" role="radio" aria-checked="false" data-tool="erase"><span class="swatch swatch-erase"></span>Erase</button>
+        </div>
+        <p class="hint">Click and drag on the grid. Drag the green and red markers to move the start and goal. Heavy cells cost <strong>5</strong> to cross.</p>
+        <div class="row">
+          <label class="field">
+            <span class="sr-only">Maze pattern</span>
+            <select id="mazeSelect">
+              <option value="division">Recursive division</option>
+              <option value="backtracker">Backtracker maze</option>
+              <option value="scatter">Random walls</option>
+              <option value="weights">Random weights</option>
+            </select>
+          </label>
+          <button type="button" class="btn" id="mazeBtn">Generate</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Options</h2>
+        <div class="option">
+          <span>Speed</span>
+          <div class="segmented small" role="radiogroup" aria-label="Animation speed" id="speedGroup">
+            <button type="button" role="radio" aria-checked="false" data-speed="slow">Slow</button>
+            <button type="button" role="radio" aria-checked="true" data-speed="normal">Normal</button>
+            <button type="button" role="radio" aria-checked="false" data-speed="fast">Fast</button>
+            <button type="button" role="radio" aria-checked="false" data-speed="instant">Instant</button>
+          </div>
+        </div>
+        <label class="option toggle">
+          <span>Diagonal moves <small id="heuristicNote">Manhattan heuristic</small></span>
+          <input type="checkbox" id="diagonalToggle">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </section>
+
+      <section class="panel actions">
+        <button type="button" class="btn ghost" id="clearPathBtn">Clear path</button>
+        <button type="button" class="btn ghost" id="clearWallsBtn">Clear walls</button>
+        <button type="button" class="btn ghost" id="resetBtn">Reset board</button>
+        <button type="button" class="btn ghost" id="compareBtn">Compare all</button>
+      </section>
+
+      <footer class="credits">
+        <span>Keys: <kbd>V</kbd> run · <kbd>C</kbd> clear path · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> tools · <kbd>Esc</kbd> stop</span>
+        <a href="https://github.com/naenalie/pathfinding-visualizer" target="_blank" rel="noopener">Source on GitHub</a>
+      </footer>
+    </aside>
+
+    <main class="stage">
+      <div class="toolbar">
+        <div class="mobile-brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#141c33"/><path d="M7 25V16h9V7h9" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="25" r="3" fill="#34d399"/><circle cx="25" cy="7" r="3" fill="#fb7185"/></svg>
+          <strong>Pathfinding Visualizer</strong>
+        </div>
+        <label class="field grow">
+          <span class="sr-only">Algorithm</span>
+          <select id="algoSelect"></select>
+        </label>
+        <button type="button" class="btn primary" id="runBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <span>Visualize</span>
+        </button>
+      </div>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span class="stat-label">Visited</span><span class="stat-value" id="statVisited">0</span></div>
+        <div class="stat"><span class="stat-label">Path length</span><span class="stat-value" id="statLength">0</span></div>
+        <div class="stat"><span class="stat-label">Path cost</span><span class="stat-value" id="statCost">0</span></div>
+        <div class="stat"><span class="stat-label">Search time</span><span class="stat-value" id="statTime">0 ms</span></div>
+      </div>
+
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" id="board" role="grid" aria-label="Search grid"></div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+
+      <ul class="legend" aria-label="Legend">
+        <li><span class="key key-start"></span>Start</li>
+        <li><span class="key key-end"></span>Goal</li>
+        <li><span class="key key-wall"></span>Wall</li>
+        <li><span class="key key-weight"></span>Weight (cost 5)</li>
+        <li><span class="key key-visited"></span>Visited</li>
+        <li><span class="key key-path"></span>Path</li>
+      </ul>
+    </main>
+  </div>
+
+  <dialog id="compareDialog" aria-labelledby="compareTitle">
+    <form method="dialog">
+      <header>
+        <h2 id="compareTitle">All algorithms on this board</h2>
+        <button class="icon-btn" value="close" aria-label="Close">&times;</button>
+      </header>
+      <p class="hint" id="compareNote"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Algorithm</th><th>Visited</th><th>Length</th><th>Cost</th><th>Time</th></tr></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
